@@ -1,4 +1,7 @@
-node_modules
-dist
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+figures/
 .DS_Store
-*.local
+.streamlit/secrets.toml
