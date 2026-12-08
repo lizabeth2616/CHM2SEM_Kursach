@@ -20,14 +20,27 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560;7..72,680&family=Source+Sans+3:wght@420;560;680&display=swap');
     html, body, [class*="css"] { font-family: "Source Sans 3", sans-serif; }
-    h1, h2, h3 { font-family: Literata, serif !important; letter-spacing: -0.02em; }
+    h1, h2, h3 { font-family: Literata, serif !important; letter-spacing: -0.02em; color: #14324c; }
+    .stApp { background: #e7f3fb; color: #14324c; }
     .block-container { padding-top: 1.6rem; max-width: 1180px; }
     div[data-testid="stMetric"] {
-      background: #fbf7f0;
-      border: 1px solid #e3d9c8;
+      background: #f8fcff;
+      border: 1px solid #c5dff0;
       padding: 0.7rem 0.9rem 0.4rem;
       border-radius: 12px;
     }
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] { color: #14324c; }
+    .stButton > button {
+      background: #f8fcff;
+      color: #14324c;
+      border: 1px solid #c5dff0;
+    }
+    .stButton > button:hover {
+      border-color: #1a78c2;
+      color: #0c4f86;
+    }
+    div[data-baseweb="slider"] div { color: #1a78c2; }
     </style>
     """,
     unsafe_allow_html=True,

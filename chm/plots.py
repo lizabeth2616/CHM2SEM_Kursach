@@ -13,10 +13,10 @@ from matplotlib.figure import Figure
 from chm.integrate import Study
 
 COLORS = {
-    "trap": "#8C4A32",
-    "simpson": "#1F6B56",
-    "gauss": "#8A6A2F",
-    "mc": "#2C3E62",
+    "trap": "#0c4f86",
+    "simpson": "#1a78c2",
+    "gauss": "#3c97d4",
+    "mc": "#14324c",
 }
 
 plt.rcParams.update(
@@ -28,15 +28,15 @@ plt.rcParams.update(
         "ytick.labelsize": 9,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.edgecolor": "#2A2722",
-        "text.color": "#2A2722",
-        "axes.labelcolor": "#2A2722",
-        "xtick.color": "#2A2722",
-        "ytick.color": "#2A2722",
-        "figure.facecolor": "#F6F1E7",
-        "axes.facecolor": "#FBF7F0",
+        "axes.edgecolor": "#14324c",
+        "text.color": "#14324c",
+        "axes.labelcolor": "#14324c",
+        "xtick.color": "#14324c",
+        "ytick.color": "#14324c",
+        "figure.facecolor": "#e7f3fb",
+        "axes.facecolor": "#f8fcff",
         "axes.grid": True,
-        "grid.color": "#E3D9C8",
+        "grid.color": "#d3e6f4",
         "grid.linewidth": 0.6,
     }
 )
@@ -70,7 +70,7 @@ def monte_carlo_figure(study: Study) -> Figure:
     hi = [p.hi for p in study.mc_series]
     ax.fill_between(ns, lo, hi, color=COLORS["mc"], alpha=0.16, label="95% интервал")
     ax.plot(ns, est, color=COLORS["mc"], lw=1.8, label="Оценка")
-    ax.axhline(study.reference, color="#8C4A32", lw=1.2, ls="--", label="Эталон")
+    ax.axhline(study.reference, color="#1a78c2", lw=1.2, ls="--", label="Эталон")
     ax.set_xscale("log")
     ax.set_title("Монте-Карло")
     ax.set_xlabel("Число точек")
@@ -83,9 +83,7 @@ def monte_carlo_figure(study: Study) -> Figure:
 def heatmap_figure(study: Study) -> Figure:
     heat = study.heatmap
     grid = [heat.values[j * heat.w : (j + 1) * heat.w] for j in range(heat.h)]
-    span = heat.max - heat.min
-    diverging = heat.min < 0 < heat.max and min(abs(heat.min), abs(heat.max)) > 0.08 * span
-    cmap = "RdBu_r" if diverging else "YlOrBr"
+    cmap = "Blues"
     fig, ax = plt.subplots(figsize=(5.6, 4.8), layout="constrained")
     image = ax.imshow(
         grid,
@@ -100,7 +98,7 @@ def heatmap_figure(study: Study) -> Figure:
             [p.x for p in study.samples],
             [p.y for p in study.samples],
             s=8,
-            c="#1C1915",
+            c="#14324c",
             alpha=0.35,
             linewidths=0,
         )
